@@ -1,0 +1,27 @@
+name: Publish S1iris
+
+# Publishes the XInput1_3.dll in this repository as the release people download (Releases > latest), every time the
+# file changes.
+on:
+  push:
+    branches: [main]
+    paths: ['XInput1_3.dll', '.github/workflows/publish.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          sleep 5
+          gh release create latest XInput1_3.dll --target "$GITHUB_SHA" --latest \
+            --title "S1iris (Advanced Warfare), latest build" \
+            --notes "Download **XInput1_3.dll** below and put it next to s1_mp64_ship.exe. Full steps: https://github.com/${GITHUB_REPOSITORY}#install-about-2-minutes"
