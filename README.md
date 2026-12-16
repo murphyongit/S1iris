@@ -74,4 +74,4 @@ Message the person who sent you this link. Please include:
 
 ---
 
-This page holds the built mod only. The current build is **0.98**.
+This page holds the built mod only. The current build is **0.99**.
